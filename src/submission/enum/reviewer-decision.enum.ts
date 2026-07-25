@@ -1,0 +1,6 @@
+export enum ReviewerDecision {
+  ACCEPTED = 'ACCEPTED',
+  REJECTED = 'REJECTED',
+  WAITLISTED = 'WAITLISTED',
+  PENDING = 'PENDING',
+}

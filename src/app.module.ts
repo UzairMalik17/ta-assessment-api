@@ -15,6 +15,7 @@ import { Candidate } from './candidate/entity/candidate.entity';
 import { Brief } from './candidate/entity/brief.entity';
 import { Recruiter } from './recruiter/entity/recruiter.entity';
 import { Submission } from './submission/entity/submission.entity';
+import { ThrottlerModule } from '@nestjs/throttler';
 
 @Module({
   imports: [
@@ -25,6 +26,12 @@ import { Submission } from './submission/entity/submission.entity';
       ...databaseConfig,
       autoLoadEntities: true,
     }),
+    ThrottlerModule.forRoot([
+      {
+        ttl: 60000,
+        limit: 10,
+      },
+    ]),
     TypeOrmModule.forFeature([Candidate, Brief, Recruiter, Submission]),
     CommonAuthModule,
     AuditLogModule,
